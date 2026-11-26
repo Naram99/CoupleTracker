@@ -32,11 +32,47 @@ export function calculateDayDiff(from: number, to: number): number {
 
     return Math.floor(
         (Date.UTC(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()) -
-            Date.UTC(
-                fromDate.getFullYear(),
-                fromDate.getMonth(),
-                fromDate.getDate()
-            )) /
+            Date.UTC(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate())) /
             (1000 * 60 * 60 * 24)
     );
+}
+
+export function calculateYMDDiffAnchor(from: number, to: number): YMDDifference {
+    if (from > to) {
+        throw new Error("Invalid dates!");
+    }
+
+    const fromDate = new Date(from);
+    const toDate = new Date(to);
+
+    let fullMonths =
+        (toDate.getFullYear() - fromDate.getFullYear()) * 12 +
+        (toDate.getMonth() - fromDate.getMonth());
+
+    let anchorDay = Math.min(
+        fromDate.getDate(),
+        getDaysInMonth(toDate.getFullYear(), toDate.getMonth())
+    );
+    let anchorDate = new Date(fromDate.getFullYear(), fromDate.getMonth() + fullMonths, anchorDay);
+
+    if (anchorDate.getTime() > toDate.getTime()) {
+        fullMonths -= 1;
+        anchorDay = Math.min(
+            fromDate.getDate(),
+            getDaysInMonth(toDate.getFullYear(), toDate.getMonth() - 1)
+        );
+    }
+
+    anchorDate = new Date(fromDate.getFullYear(), fromDate.getMonth() + fullMonths, anchorDay);
+
+    let years = Math.floor(fullMonths / 12);
+    let months = fullMonths % 12;
+
+    let days = calculateDayDiff(anchorDate.getTime(), to);
+
+    return { years, months, days };
+}
+
+function getDaysInMonth(year: number, month: number): number {
+    return new Date(year, month + 1, 0).getDate();
 }
