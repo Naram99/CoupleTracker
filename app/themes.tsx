@@ -4,7 +4,7 @@ import colors from "../constants/colors";
 import { useTheme } from "../context/ThemeContext";
 import { SchemeName } from "../constants/colors";
 import FontAwesome6 from "@react-native-vector-icons/fontawesome6";
-import ColorBubbles from "./components/themes/ColorBubbles";
+import ColorBubbles from "../src/components/themes/ColorBubbles";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 export default function Themes() {

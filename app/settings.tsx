@@ -6,10 +6,10 @@ import { useNavigation } from "@react-navigation/native";
 import { useTheme } from "../context/ThemeContext";
 import colors from "../constants/colors";
 import * as ImagePicker from "expo-image-picker";
-import ImagePickerField from "./components/settings/ImagePickerField";
-import SettingsInputField from "./components/settings/SettingsInputField";
+import ImagePickerField from "../src/components/settings/ImagePickerField";
+import SettingsInputField from "../src/components/settings/SettingsInputField";
 import FontAwesome6 from "@react-native-vector-icons/fontawesome6";
-import NotificationsSwitch from "./components/settings/NotificationsSwitch";
+import NotificationsSwitch from "../src/components/settings/NotificationsSwitch";
 import { useNotifications } from "../context/NotificationsContext";
 import {
     saveImageToPermanentStorage,
@@ -39,16 +39,14 @@ export default function Settings() {
 
     const { events, saveEvents } = useEvents();
 
-    const { notificationsEnabled, saveNotificationsEnabled } =
-        useNotifications();
+    const { notificationsEnabled, saveNotificationsEnabled } = useNotifications();
 
     const [username, setUsername] = useState<string | null>(null);
     const [partnername, setPartnername] = useState<string | null>(null);
     const [userImage, setUserImage] = useState<string | null>(null);
     const [partnerImage, setPartnerImage] = useState<string | null>(null);
     const [coverImage, setCoverImage] = useState<string | null>(null);
-    const [isNotificationEnabled, setIsNotificationEnabled] =
-        useState<boolean>(false);
+    const [isNotificationEnabled, setIsNotificationEnabled] = useState<boolean>(false);
 
     useLayoutEffect(() => {
         navigation.setOptions({
@@ -97,9 +95,7 @@ export default function Settings() {
             try {
                 const storedUri = await AsyncStorage.getItem("userImage");
                 const validatedUri = validateImageUri(storedUri);
-                const uriWithCacheBust = validatedUri
-                    ? `${validatedUri}?t=${Date.now()}`
-                    : null;
+                const uriWithCacheBust = validatedUri ? `${validatedUri}?t=${Date.now()}` : null;
                 setUserImage(uriWithCacheBust);
                 if (storedUri && !validatedUri) {
                     await AsyncStorage.removeItem("userImage");
@@ -113,9 +109,7 @@ export default function Settings() {
             try {
                 const storedUri = await AsyncStorage.getItem("partnerImage");
                 const validatedUri = validateImageUri(storedUri);
-                const uriWithCacheBust = validatedUri
-                    ? `${validatedUri}?t=${Date.now()}`
-                    : null;
+                const uriWithCacheBust = validatedUri ? `${validatedUri}?t=${Date.now()}` : null;
                 setPartnerImage(uriWithCacheBust);
                 if (storedUri && !validatedUri) {
                     await AsyncStorage.removeItem("partnerImage");
@@ -129,9 +123,7 @@ export default function Settings() {
             try {
                 const storedUri = await AsyncStorage.getItem("coverImage");
                 const validatedUri = validateImageUri(storedUri);
-                const uriWithCacheBust = validatedUri
-                    ? `${validatedUri}?t=${Date.now()}`
-                    : null;
+                const uriWithCacheBust = validatedUri ? `${validatedUri}?t=${Date.now()}` : null;
                 setCoverImage(uriWithCacheBust);
                 if (storedUri && !validatedUri) {
                     await AsyncStorage.removeItem("coverImage");
@@ -193,10 +185,9 @@ export default function Settings() {
                 events,
                 saveEvents,
                 username ?? "",
-                partnername ?? "",
+                partnername ?? ""
             );
-        if (!isNotificationEnabled)
-            await cancelAllScheduledNotificationsAsync();
+        if (!isNotificationEnabled) await cancelAllScheduledNotificationsAsync();
 
         await saveNotificationsEnabled(isNotificationEnabled);
         router.replace("/");
@@ -205,8 +196,7 @@ export default function Settings() {
     async function pickImage(imgType: string) {
         const { status } = await ImagePicker.getMediaLibraryPermissionsAsync();
         if (status !== "granted") {
-            const permissionResult =
-                await ImagePicker.requestMediaLibraryPermissionsAsync();
+            const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
             if (!permissionResult.granted) {
                 alert("Permission to access camera roll is required!");
                 return;
@@ -231,14 +221,10 @@ export default function Settings() {
                 const imageType = imageTypeMap[imgType];
 
                 if (imageType) {
-                    const permanentUri = saveImageToPermanentStorage(
-                        sourceUri,
-                        imageType,
-                    );
+                    const permanentUri = saveImageToPermanentStorage(sourceUri, imageType);
                     const uriWithCacheBust = `${permanentUri}?t=${Date.now()}`;
                     if (imgType === "User") setUserImage(uriWithCacheBust);
-                    if (imgType === "Partner")
-                        setPartnerImage(uriWithCacheBust);
+                    if (imgType === "Partner") setPartnerImage(uriWithCacheBust);
                     if (imgType === "Cover") setCoverImage(uriWithCacheBust);
                 }
             } catch (error) {
@@ -280,8 +266,7 @@ export default function Settings() {
                         style={[
                             styles.sectionCard,
                             {
-                                backgroundColor:
-                                    currentTheme.secondaryBackground,
+                                backgroundColor: currentTheme.secondaryBackground,
                                 borderColor: currentTheme.mainColor,
                             },
                         ]}
@@ -294,13 +279,7 @@ export default function Settings() {
                         >
                             Personal details
                         </Text>
-                        <View
-                            style={
-                                isWide
-                                    ? styles.sectionRowWide
-                                    : styles.sectionColumn
-                            }
-                        >
+                        <View style={isWide ? styles.sectionRowWide : styles.sectionColumn}>
                             <View style={styles.sectionColumn}>
                                 <SettingsInputField
                                     label="Your name"
@@ -342,8 +321,7 @@ export default function Settings() {
                         style={[
                             styles.sectionCard,
                             {
-                                backgroundColor:
-                                    currentTheme.secondaryBackground,
+                                backgroundColor: currentTheme.secondaryBackground,
                                 borderColor: currentTheme.mainColor,
                             },
                         ]}
@@ -370,8 +348,7 @@ export default function Settings() {
                         style={[
                             styles.sectionCard,
                             {
-                                backgroundColor:
-                                    currentTheme.secondaryBackground,
+                                backgroundColor: currentTheme.secondaryBackground,
                                 borderColor: currentTheme.mainColor,
                             },
                         ]}
@@ -390,9 +367,7 @@ export default function Settings() {
                             theme={currentTheme}
                             isWide={isWide}
                         />
-                        <View
-                            style={isWide ? styles.linkRowWide : styles.linkRow}
-                        >
+                        <View style={isWide ? styles.linkRowWide : styles.linkRow}>
                             {linkPages.map((page) => (
                                 <Pressable
                                     key={page.label}
@@ -401,8 +376,7 @@ export default function Settings() {
                                         styles.linkCard,
                                         {
                                             borderColor: currentTheme.mainColor,
-                                            backgroundColor:
-                                                currentTheme.mainBackground,
+                                            backgroundColor: currentTheme.mainBackground,
                                         },
                                     ]}
                                 >

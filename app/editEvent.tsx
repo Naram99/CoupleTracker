@@ -1,7 +1,7 @@
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 import React, { useCallback } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import EventForm from "./components/events/EventForm";
+import EventForm from "../src/components/events/EventForm";
 import { useEvents } from "../context/EventContext";
 import { EventData } from "../types/EventTypes";
 import FontAwesome6 from "@react-native-vector-icons/fontawesome6";
@@ -23,13 +23,11 @@ export default function EditEvent() {
 
     const handleSubmit = useCallback(
         async (event: EventData) => {
-            const updatedEvents = events.map((e, index) =>
-                index === eventIndex ? event : e,
-            );
+            const updatedEvents = events.map((e, index) => (index === eventIndex ? event : e));
 
             await saveEvents(updatedEvents);
         },
-        [events, saveEvents],
+        [events, saveEvents]
     );
 
     function deleteDialog() {
@@ -44,20 +42,16 @@ export default function EditEvent() {
                     style: "destructive",
                 },
             ],
-            { cancelable: true },
+            { cancelable: true }
         );
     }
 
     function deleteEvent() {
         const notifs = events[eventIndex].notifications;
-        if (notifs.hundredDaysExact)
-            cancelScheduledNotificationAsync(notifs.hundredDaysExact);
-        if (notifs.hundredDaysOffset)
-            cancelScheduledNotificationAsync(notifs.hundredDaysOffset);
-        if (notifs.yearlyExact)
-            cancelScheduledNotificationAsync(notifs.yearlyExact);
-        if (notifs.yearlyOffset)
-            cancelScheduledNotificationAsync(notifs.yearlyOffset);
+        if (notifs.hundredDaysExact) cancelScheduledNotificationAsync(notifs.hundredDaysExact);
+        if (notifs.hundredDaysOffset) cancelScheduledNotificationAsync(notifs.hundredDaysOffset);
+        if (notifs.yearlyExact) cancelScheduledNotificationAsync(notifs.yearlyExact);
+        if (notifs.yearlyOffset) cancelScheduledNotificationAsync(notifs.yearlyOffset);
 
         const updatedEvents = events.filter((e, index) => index !== eventIndex);
         saveEvents(updatedEvents);
@@ -78,10 +72,7 @@ export default function EditEvent() {
                         backgroundColor: currentTheme.mainBackground,
                     }}
                 >
-                    <EventForm
-                        eventData={events[eventIndex]}
-                        onSave={handleSubmit}
-                    />
+                    <EventForm eventData={events[eventIndex]} onSave={handleSubmit} />
                     {eventId && (
                         <Pressable
                             onPress={deleteDialog}

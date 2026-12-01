@@ -12,21 +12,17 @@ import { Link, useFocusEffect } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useTheme } from "../context/ThemeContext";
 import colors from "../constants/colors";
-import {
-    SafeAreaProvider,
-    SafeAreaView,
-    useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import FontAwesome6 from "@react-native-vector-icons/fontawesome6";
-import Tutorial from "./components/tutorial/Tutorial";
+import Tutorial from "../src/components/tutorial/Tutorial";
 import { useTutorial } from "../context/TutorialContext";
 import { useEvents } from "../context/EventContext";
-import EventsDisplay from "./components/home/EventsDisplay";
+import EventsDisplay from "../src/components/home/EventsDisplay";
 import { validateImageUri } from "../utils/imageStorage";
 import { checkIfTriggered } from "../utils/notificationScheduling";
 import { useDimensions } from "../context/DimensionsContext";
-import PersonsContainer from "./components/home/PersonsContainer";
+import PersonsContainer from "../src/components/home/PersonsContainer";
 
 const LAST_CHECK_KEY = "lastNotificationCheck";
 
@@ -64,9 +60,7 @@ export default function Home() {
             const validatedUri = validateImageUri(cleanUri);
 
             // Add cache busting timestamp when setting state
-            const uriWithCacheBust = validatedUri
-                ? `${validatedUri}?t=${Date.now()}`
-                : null;
+            const uriWithCacheBust = validatedUri ? `${validatedUri}?t=${Date.now()}` : null;
             setUserImage(uriWithCacheBust);
             setUserImageError(!validatedUri);
 
@@ -86,9 +80,7 @@ export default function Home() {
             const validatedUri = validateImageUri(cleanUri);
 
             // Add cache busting timestamp
-            const uriWithCacheBust = validatedUri
-                ? `${validatedUri}?t=${Date.now()}`
-                : null;
+            const uriWithCacheBust = validatedUri ? `${validatedUri}?t=${Date.now()}` : null;
             setPartnerImage(uriWithCacheBust);
             setPartnerImageError(!validatedUri);
 
@@ -108,9 +100,7 @@ export default function Home() {
             const validatedUri = validateImageUri(cleanUri);
 
             // Add cache busting timestamp
-            const uriWithCacheBust = validatedUri
-                ? `${validatedUri}?t=${Date.now()}`
-                : null;
+            const uriWithCacheBust = validatedUri ? `${validatedUri}?t=${Date.now()}` : null;
             setCoverImage(uriWithCacheBust);
             setCoverImageError(!validatedUri);
 
@@ -127,8 +117,7 @@ export default function Home() {
         const lastCheck = await AsyncStorage.getItem(LAST_CHECK_KEY);
         if (!lastCheck) return true;
 
-        const hoursSinceLastCheck =
-            (Date.now() - parseInt(lastCheck)) / (1000 * 60 * 60);
+        const hoursSinceLastCheck = (Date.now() - parseInt(lastCheck)) / (1000 * 60 * 60);
 
         return hoursSinceLastCheck >= 24; // Csak 24 óránként
     }
@@ -138,12 +127,7 @@ export default function Home() {
 
         if (!shouldCheck) return;
 
-        await checkIfTriggered(
-            events,
-            saveEvents,
-            username ?? "",
-            partnername ?? "",
-        );
+        await checkIfTriggered(events, saveEvents, username ?? "", partnername ?? "");
 
         await AsyncStorage.setItem(LAST_CHECK_KEY, Date.now().toString());
     }
@@ -177,7 +161,7 @@ export default function Home() {
             getPartnerImageFromStorage();
             getCoverImageFromStorage();
             if (!isLoading) checkNotificationsTriggered();
-        }, [isLoading, events]),
+        }, [isLoading, events])
     );
 
     function showPicture(picture: string | null) {
@@ -203,7 +187,8 @@ export default function Home() {
                     ...styles.safeArea,
                     backgroundColor: currentTheme.mainBackground,
                 }}
-                edges={undefined}>
+                edges={undefined}
+            >
                 <View
                     style={styles.scroll}
                     // contentContainerStyle={styles.container}
@@ -214,7 +199,8 @@ export default function Home() {
                             style={{
                                 ...styles.title,
                                 color: currentTheme.mainColor,
-                            }}>
+                            }}
+                        >
                             Couple Tracker
                         </Text>
                         <Link href={"/settings"}>
@@ -228,18 +214,14 @@ export default function Home() {
                             />
                         </Link>
                     </View>
-                    <View
-                        style={
-                            isLandscape || isOpenFoldable
-                                ? styles.mainCtLand
-                                : styles.mainCt
-                        }>
+                    <View style={isLandscape || isOpenFoldable ? styles.mainCtLand : styles.mainCt}>
                         <View
                             style={
                                 isLandscape || isOpenFoldable
                                     ? styles.coverImgCtLand
                                     : styles.coverImgCt
-                            }>
+                            }
+                        >
                             <Image
                                 source={{
                                     uri:
@@ -299,9 +281,7 @@ export default function Home() {
                         />
                     </View>
                     {imgPopupOpen && imgPopupSrc && (
-                        <Pressable
-                            style={styles.imgPopupCt}
-                            onPress={hidePicture}>
+                        <Pressable style={styles.imgPopupCt} onPress={hidePicture}>
                             <Image
                                 style={
                                     isLandscape || isOpenFoldable

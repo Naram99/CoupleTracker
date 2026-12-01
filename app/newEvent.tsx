@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import EventForm from "./components/events/EventForm";
+import EventForm from "../src/components/events/EventForm";
 import { useEvents } from "../context/EventContext";
 import { EventData } from "../types/EventTypes";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -18,7 +18,7 @@ export default function NewEvent() {
 
             await saveEvents(updatedEvents);
         },
-        [events, saveEvents],
+        [events, saveEvents]
     );
 
     return (

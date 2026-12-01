@@ -2,11 +2,7 @@ import React, { useEffect } from "react";
 import { useEvents } from "../../context/EventContext";
 import { useTheme } from "../../context/ThemeContext";
 import colors from "../../constants/colors";
-import {
-    colorTheme,
-    EventItem,
-    WidgetDataManager,
-} from "../../src/modules/WidgetDataManager";
+import { colorTheme, EventItem, WidgetDataManager } from "../modules/WidgetDataManager";
 
 const WidgetSync: React.FC = () => {
     const { events } = useEvents();

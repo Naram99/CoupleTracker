@@ -7,7 +7,7 @@ import { TutorialProvider } from "../context/TutorialContext";
 import { EventsProvider } from "../context/EventContext";
 import { NotificationsProvider } from "../context/NotificationsContext";
 import { DimensionsProvider } from "../context/DimensionsContext";
-import WidgetSync from "./components/WidgetSync";
+import WidgetSync from "../src/components/WidgetSync";
 
 const RootLayout = () => {
     return (
@@ -50,10 +50,7 @@ const AppContent = () => {
                 headerTintColor: currentTheme.mainColor,
             }}
         >
-            <Stack.Screen
-                name="index"
-                options={{ title: "Home", headerShown: false }}
-            />
+            <Stack.Screen name="index" options={{ title: "Home", headerShown: false }} />
             <Stack.Screen name="settings" options={{ title: "Settings" }} />
             <Stack.Screen name="themes" options={{ title: "Themes" }} />
             <Stack.Screen name="info" options={{ title: "Info" }} />
